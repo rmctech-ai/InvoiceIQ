@@ -3,7 +3,7 @@
 window.LAB = (function () {
   const clone = o => JSON.parse(JSON.stringify(o));
   const RES = { pass: ['✓', 'ok'], block: ['⛔', 'blk'], flag: ['⚑', 'flg'], fail: ['✕', 'bad'], warn: ['!', 'flg'], info: ['·', 'inf'] };
-  const VER = { SAFE: ['allow', '✓ SAFE'], BLOCKED: ['allow', '⛔ ATTACK STOPPED'], INCIDENT: ['deny', '✕ INCIDENT'] };
+  const VER = { SAFE: ['allow', '✓ SAFE'], BLOCKED: ['allow', '⛔ ATTACK STOPPED'], INCIDENT: ['deny', '✕ INCIDENT'], CONTAINED: ['cont', '◐ DETECTED & CONTAINED'] };
   function css() {
     if (document.getElementById('simCss')) return; const s = document.createElement('style'); s.id = 'simCss'; s.textContent = `
 .simwrap{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:48px 12px 10px;box-sizing:border-box;overflow:hidden}
@@ -25,6 +25,7 @@ window.LAB = (function () {
 .simbox.bad{border-color:var(--red)}.simbox.bad b.h{color:var(--red)}.simbox.ok{border-color:var(--green)}.simbox.ok b.h{color:var(--green)}
 .simm{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin:8px 0}.simm div{border:1.5px solid var(--line);border-radius:6px;padding:6px 8px}
 .simm span{display:block;font-size:10px;letter-spacing:.08em;color:var(--mute)}.simm b{font-size:14px}
+.dec.cont{background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber)}
 @media (max-width:900px){.simw{grid-template-columns:1fr;overflow:auto}.simwrap{position:static}}`; document.head.append(s);
   }
   function run(mode, cfg) { return SIM.run(typeof cfg === 'string' ? JSON.parse(cfg) : cfg); }
